@@ -1,0 +1,18 @@
+[
+  {
+    "username": "admin",
+    "password": "123456",
+    "name": "Anh Quân",
+    "admin": true
+  },
+  { "username": "hs01", "password": "123456", "name": "Nguyễn Minh Khôi" },
+  { "username": "hs02", "password": "123456", "name": "Trần Bảo Ngọc" },
+  { "username": "hs03", "password": "123456", "name": "Lê Gia Huy" },
+  { "username": "hs04", "password": "123456", "name": "Phạm Thu Hà" },
+  { "username": "ANHQUAN", "password": "tin", "name": "Đoàn Anh Quân" },
+  { "username": "VIETANH", "password": "tin", "name": "Đào Việt Anh" },
+  { "username": "DOANH", "password": "tin", "name": "Lâm Vương Hào Doanh" },
+  { "username": "DUONG", "password": "tin", "name": "Nguyễn Tùng Dương" },
+  { "username": "LUKHANG", "password": "tin", "name": "Lữ Minh Khang" },
+  { "username": "LONG", "password": "tin", "name": "Lê Thành Long" }
+]
