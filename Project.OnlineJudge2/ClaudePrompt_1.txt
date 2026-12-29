@@ -1,0 +1,45 @@
+Hãy đóng vai một lập trình viên Full-stack PHP có kinh nghiệm. Tôi muốn bạn xây dựng mã nguồn cho một trang web chấm bài lập trình trực tuyến (Online Judge) chạy trên môi trường Localhost bằng **XAMPP (Apache + PHP)**, kết hợp với phần mềm chấm bài **Themis** (của thầy Lê Minh Hoàng và Đỗ Đức Đông).
+
+Dưới đây là toàn bộ yêu cầu chi tiết về hệ thống:
+
+### 1. Tổng quan & Cơ chế hoạt động (Rất quan trọng)
+- **Công nghệ sử dụng:** PHP thuần (không dùng framework phức tạp), HTML5, CSS3 (có thể dùng CSS thuần hoặc Tailwind/Bootstrap qua CDN cho đẹp và nhanh), JavaScript cơ bản. Không cần dùng MySQL nếu không cần thiết (ưu tiên lưu tài khoản bằng file `.txt` hoặc `.json` để người quản trị trên máy server dễ dàng mở lên sửa trực tiếp bằng Notepad).
+- **Bảo mật:** Đây là mạng nội bộ/cá nhân nên **KHÔNG đề cao bảo mật**. Tuyệt đối **KHÔNG hash mật khẩu** (lưu plain-text để admin dễ xem/sửa trực tiếp trên máy server).
+- **Quản lý tài khoản:** Chỉ có chức năng **Đăng nhập** và **Đăng xuất** trên web. Không cần chức năng đăng ký hay đổi mật khẩu trên web. Việc thêm, xóa, sửa tài khoản sẽ do người dùng trực tiếp trên máy chạy server chỉnh sửa thủ công trong file lưu tài khoản (ví dụ: `users.json` hoặc `users.txt`).
+- **Tích hợp với Themis:**
+  - Tất cả bài nộp của thí sinh sẽ được lưu vào chung một thư mục là `submissions/`.
+  - **Quy tắc đặt tên file nộp bài cho Themis:** Để Themis tự động nhận diện và chấm bài, file nộp bài phải được lưu theo đúng định dạng chuẩn của Themis: `[Mã_Bài]_[Tên_Đăng_Nhập].[Đuôi_File]` (hoặc `Tên_Đăng_Nhập[Mã_Bài].cpp` — hãy hỗ trợ và ghi chú rõ chỗ cấu hình format này, mặc định dùng format `[1][Tên_Thí_Sinh][Tên_Bài].cpp` hoặc phổ biến nhất của Themis là `Tên_Thí_Sinh` là thư mục hoặc prefix `[Tên_Đăng_Nhập]_[Tên_Bài].cpp`). *Lưu ý: Tốt nhất là cho phép cấu hình format tên file dễ dàng ở đầu file PHP.*
+  - **Đọc điểm từ Themis:** Themis sau khi chấm xong sẽ xuất kết quả ra file log (thường nằm trong `submissions/Logs/` hoặc file CSV/XML/HTML kết quả). Hãy viết hàm đọc điểm từ file kết quả mẫu (ví dụ file CSV hoặc đọc trực tiếp từ thư mục log của Themis) và kèm theo **dữ liệu mẫu** để tôi có thể chạy thử ngay và dễ dàng thay đường dẫn thật.
+
+### 2. Yêu cầu về Giao diện & Chức năng
+Trang web gồm 2 giao diện chính (kèm form đăng nhập gọn gàng) và một khu vực nộp bài thiết yếu:
+
+#### A. Trang chủ (`index.php`)
+- **Header:**
+  - Dòng chữ tiêu đề nổi bật: **"Hệ thống chấm bài trực tuyến của Anh Quân"**.
+  - Thanh điều hướng gồm: Link tới **Trang chủ**, link tới **Bảng xếp hạng** (bảng điểm), và khu vực **Đăng nhập / Đăng xuất** (hiển thị tên thí sinh nếu đã đăng nhập).
+- **Body:**
+  - Hiển thị danh sách các link dẫn tới các **chuyên đề bài tập** (ví dụ: *Mảng 1 chiều*, *Quy hoạch động*, *Đồ thị cơ bản*, *Xử lý xâu*... dưới dạng các thẻ Card đẹp mắt).
+  - *Tính năng bổ sung thiết yếu:* Khi bấm vào một chuyên đề, sẽ hiển thị danh sách các bài tập trong chuyên đề đó (hoặc một modal/trang con đơn giản `problem.php`) có chứa **Form nộp bài** (chọn bài tập, chọn file code `.cpp`/`.py`/`.pas` hoặc dán code trực tiếp) để file tự động được lưu vào thư mục `submissions/` theo đúng chuẩn Themis.
+
+#### B. Bảng xếp hạng (`scoreboard.php`)
+- Hiển thị bảng điểm dạng lưới (Table) rõ ràng, dễ nhìn, có sắp xếp thí sinh theo tổng điểm từ cao xuống thấp.
+- **Cấu trúc các cột:**
+  - **Cột 1:** Danh sách tên các thí sinh đã nộp bài.
+  - **Cột 2:** Điểm tổng của thí sinh tương ứng (nên in đậm hoặc tô màu nhẹ để nổi bật).
+  - **Từ cột 3 trở đi:** Hàng 1 (tiêu đề cột) là tên các bài tập (ví dụ: `BAI1`, `BAI2`, `TONG`...), từ hàng 2 trở đi là điểm của từng thí sinh tương ứng ở bài đó.
+- **Quy định hiển thị điểm:** Bắt buộc định dạng lấy đúng **2 chữ số sau dấu phẩy** (ví dụ: `10.00`, `7.50`, `0.00`).
+
+### 3. Quy định về thẩm mỹ & UI/UX
+- **Màu sắc:** Đẹp mắt, hài hòa, phù hợp với từng nội dung tương ứng (ví dụ: điểm cao màu xanh lá dịu, điểm trung bình màu vàng cam nhẹ, điểm 0 hoặc chưa làm màu xám/đỏ nhạt).
+- **Phong cách:** Màu sắc dễ chịu, không quá gắt (ưu tiên tone màu sáng dịu mắt như nền xám xanh rất nhạt `#f4f6f9`, header xanh dương dịu/indigo mềm mại, card trắng có đổ bóng nhẹ `box-shadow`).
+- Responsive, căn chỉnh gọn gàng, font chữ hiện đại dễ đọc (như `Inter`, `Segoe UI` hoặc `Roboto`).
+
+### 4. Yêu cầu đầu ra (Output)
+1. Đưa ra **cấu trúc thư mục** rõ ràng để tôi đặt vào `C:\xampp\htdocs\`.
+2. Cung cấp **đầy đủ code** cho từng file (không viết tắt, không bỏ qua đoạn code nào).
+3. Tạo sẵn dữ liệu mẫu cho:
+   - File tài khoản (`users.json` hoặc `users.txt`) gồm 3-4 tài khoản mẫu.
+   - File chuyên đề/bài tập (`problems.json`).
+   - Dữ liệu điểm mẫu để Bảng xếp hạng hiển thị ngay khi mở lên.
+4. Viết một **hướng dẫn cài đặt và kết nối với Themis ngắn gọn, dễ hiểu** ở cuối (cách bật XAMPP, cách cấu hình đường dẫn thư mục chấm trong Themis trỏ vào `submissions/`).

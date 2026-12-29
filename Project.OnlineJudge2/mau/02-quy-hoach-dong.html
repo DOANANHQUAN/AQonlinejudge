@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bốn dòng dưới đây được trang chủ đọc để tạo thẻ chuyên đề -->
+    <title>Quy hoạch động</title>
+    <meta name="description" content="Chia bài toán lớn thành các bài toán con và lưu kết quả.">
+    <meta name="ky-hieu" content="f(n)">
+    <meta name="bai-tap" content="BAI3: Dãy con tăng dài nhất; BAI4: Cái túi">
+
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a class="site-title" href="../index.php">Hệ thống chấm bài trực tuyến của Anh Quân</a>
+        <nav class="site-nav">
+            <a href="../index.php">Trang chủ</a>
+            <a href="../index.php#submit">Nộp bài</a>
+            <a href="../scoreboard.php">Bảng xếp hạng</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container topic-page">
+    <p class="breadcrumb"><a href="../index.php">Trang chủ</a> / Quy hoạch động</p>
+    <h1>Quy hoạch động</h1>
+    <p class="lead">Chia bài toán lớn thành các bài toán con và lưu kết quả.</p>
+
+    <!-- ===== BAI3 ===== -->
+    <article class="card problem-card" id="BAI3">
+        <h2><span class="problem-code">BAI3</span> Dãy con tăng dài nhất</h2>
+        <p>Cho dãy gồm n số nguyên. Tìm độ dài dãy con tăng ngặt dài nhất. Các phần tử được chọn giữ nguyên thứ tự và không cần đứng liền nhau.</p>
+
+        <h3>Dữ liệu vào: BAI3.INP</h3>
+        <p>Dòng 1: số nguyên n (1 ≤ n ≤ 1000).<br>
+           Dòng 2: n số nguyên, mỗi số có giá trị tuyệt đối không quá 10^6.</p>
+
+        <h3>Kết quả ra: BAI3.OUT</h3>
+        <p>Một số nguyên là độ dài tìm được.</p>
+
+        <div class="sample">
+            <div><h3>Ví dụ vào</h3><pre>6
+1 5 2 3 9 4</pre></div>
+            <div><h3>Ví dụ ra</h3><pre>4</pre></div>
+        </div>
+        <a class="button button-light" href="../index.php#submit">Nộp bài</a>
+    </article>
+
+    <!-- ===== BAI4 ===== -->
+    <article class="card problem-card" id="BAI4">
+        <h2><span class="problem-code">BAI4</span> Cái túi</h2>
+        <p>Có n đồ vật, vật thứ i nặng w và có giá trị v. Chọn một số vật bỏ vào túi chịu được khối lượng tối đa M sao cho tổng giá trị lớn nhất. Mỗi vật chỉ được chọn một lần.</p>
+
+        <h3>Dữ liệu vào: BAI4.INP</h3>
+        <p>Dòng 1: hai số nguyên n và M (1 ≤ n ≤ 100, 1 ≤ M ≤ 1000).<br>
+           n dòng tiếp theo: mỗi dòng hai số nguyên dương w và v, không quá 1000.</p>
+
+        <h3>Kết quả ra: BAI4.OUT</h3>
+        <p>Một số nguyên là tổng giá trị lớn nhất.</p>
+
+        <div class="sample">
+            <div><h3>Ví dụ vào</h3><pre>3 10
+5 10
+4 40
+6 30</pre></div>
+            <div><h3>Ví dụ ra</h3><pre>70</pre></div>
+        </div>
+        <a class="button button-light" href="../index.php#submit">Nộp bài</a>
+    </article>
+</main>
+</body>
+</html>

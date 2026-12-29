@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bốn dòng dưới đây được trang chủ đọc để tạo thẻ chuyên đề -->
+    <title>Đồ thị cơ bản</title>
+    <meta name="description" content="Duyệt đồ thị theo chiều rộng (BFS) và chiều sâu (DFS).">
+    <meta name="ky-hieu" content="o-o">
+    <meta name="bai-tap" content="BAI5: Thành phần liên thông; BAI6: Đường đi ít cạnh nhất">
+
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <a class="site-title" href="../index.php">Hệ thống chấm bài trực tuyến của Anh Quân</a>
+        <nav class="site-nav">
+            <a href="../index.php">Trang chủ</a>
+            <a href="../index.php#submit">Nộp bài</a>
+            <a href="../scoreboard.php">Bảng xếp hạng</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container topic-page">
+    <p class="breadcrumb"><a href="../index.php">Trang chủ</a> / Đồ thị cơ bản</p>
+    <h1>Đồ thị cơ bản</h1>
+    <p class="lead">Duyệt đồ thị theo chiều rộng (BFS) và chiều sâu (DFS).</p>
+
+    <!-- ===== BAI5 ===== -->
+    <article class="card problem-card" id="BAI5">
+        <h2><span class="problem-code">BAI5</span> Thành phần liên thông</h2>
+        <p>Cho đồ thị vô hướng có n đỉnh và m cạnh. Đếm số thành phần liên thông.</p>
+
+        <h3>Dữ liệu vào: BAI5.INP</h3>
+        <p>Dòng 1: hai số nguyên n và m (1 ≤ n ≤ 1000, 0 ≤ m ≤ 5000).<br>
+           m dòng tiếp theo: mỗi dòng hai số u và v, cho biết có cạnh nối u với v.</p>
+
+        <h3>Kết quả ra: BAI5.OUT</h3>
+        <p>Một số nguyên là số thành phần liên thông.</p>
+
+        <div class="sample">
+            <div><h3>Ví dụ vào</h3><pre>5 3
+1 2
+2 3
+4 5</pre></div>
+            <div><h3>Ví dụ ra</h3><pre>2</pre></div>
+        </div>
+        <a class="button button-light" href="../index.php#submit">Nộp bài</a>
+    </article>
+
+    <!-- ===== BAI6 ===== -->
+    <article class="card problem-card" id="BAI6">
+        <h2><span class="problem-code">BAI6</span> Đường đi ít cạnh nhất</h2>
+        <p>Cho đồ thị vô hướng có n đỉnh và m cạnh. Tìm số cạnh ít nhất cần đi từ đỉnh 1 đến đỉnh n.</p>
+
+        <h3>Dữ liệu vào: BAI6.INP</h3>
+        <p>Dòng 1: hai số nguyên n và m (1 ≤ n ≤ 1000, 0 ≤ m ≤ 5000).<br>
+           m dòng tiếp theo: mỗi dòng hai số u và v, cho biết có cạnh nối u với v.</p>
+
+        <h3>Kết quả ra: BAI6.OUT</h3>
+        <p>Số cạnh ít nhất, hoặc -1 nếu không đi được.</p>
+
+        <div class="sample">
+            <div><h3>Ví dụ vào</h3><pre>5 5
+1 2
+2 3
+3 5
+1 4
+4 5</pre></div>
+            <div><h3>Ví dụ ra</h3><pre>2</pre></div>
+        </div>
+        <a class="button button-light" href="../index.php#submit">Nộp bài</a>
+    </article>
+</main>
+</body>
+</html>
